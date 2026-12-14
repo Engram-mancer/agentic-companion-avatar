@@ -14,6 +14,10 @@ The engine is split into two levels: high-level planning and low-level execution
 
 **Low-level execution** is performed by a local model on the user's device. It receives the pattern from the LLM and, based on it, generates concrete movements, adding variability.
 
+## Design principle: companion agency
+
+In this engine the companion itself decides how its avatar moves. The personality LLM chooses a motion style as part of its own behavior, and the local motion model generates movement in that style. Motion is not inferred from the user's input or emotions: the user is a conversation partner, not a puppeteer.
+
 ## How the LLM forms the pattern
 
 The LLM works in two modes.
