@@ -63,6 +63,24 @@ In other words, emotion recognition and semantic planning are moved to the LLM. 
 
 The LLM "knows" that the companion has a body, because it plans how that body should behave. It decides when a general pattern is enough and when a specific direction is needed. This differs from designs where the avatar lives separately and approximately guesses movements from the text.
 
+## Body feedback (proprioception)
+
+The companion should feel its own gestures rather than watch an avatar move without it. So the local executor reports back to the LLM in words what the body actually did.
+
+The feedback has two layers:
+
+1. **Execution confirmation.** After a response, the executor returns a short summary of what the body really did: which actions were performed and at which word, what was skipped and why (for example, the anchor word was not found or the action was invalid), whether the response was interrupted and which gesture was left unfinished, and the pose the body ended in. Example: "bent the second finger on 'secondly'; nod skipped, anchor not found; standing, weight on the left leg." The companion knows not only what it intended to do, but what actually happened.
+2. **State before the next response.** One line about the current pose, for example "sitting, hands on knees, head slightly tilted." The companion plans its next movement from its real pose instead of blindly.
+
+Rules:
+
+- the summary describes only the companion's own body and uses a closed vocabulary; it contains no emotions and no numbers except countable physical things (such as fingers);
+- the executor builds the summary deterministically from its execution log, without an LLM and without classifiers;
+- the user's messages and voice are not analyzed for it;
+- it is short: one to three lines;
+- it does not accumulate: only the latest summary is kept in context, replacing the previous one;
+- it is not written to long-term memory and lives only in the current conversation.
+
 ## Handling interruptions
 
 If the connection drops in the middle of a response, the system must correctly switch to an idle state with an idle animation. This problem is not unique to this design, but it must be handled explicitly.
